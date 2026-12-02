@@ -88,6 +88,23 @@ impl<T: Default> ResultExt for Result<T> {
     }
 }
 
+#[cfg(feature = "serde_json")]
+impl<T: Default> ResultExt for std::result::Result<T, crate::fs::JsonError> {
+    fn exist_ok(self) -> Self {
+        match self {
+            Err(crate::fs::JsonError::Io(e)) if e.inner.kind() == io::ErrorKind::AlreadyExists => Ok(T::default()),
+            _ => self,
+        }
+    }
+
+    fn missing_ok(self) -> Self {
+        match self {
+            Err(crate::fs::JsonError::Io(e)) if e.inner.kind() == io::ErrorKind::NotFound => Ok(T::default()),
+            _ => self,
+        }
+    }
+}
+
 impl fmt::Display for ErrorContext {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {

@@ -68,6 +68,7 @@ pub mod traits;
     }};
 }
 
+#[cfg(feature = "tokio")]
 /// Prints the given prompt to stdout, then reads and returns a line from stdin.
 #[macro_export] macro_rules! input_async {
     ($($arg:tt)*) => {{
@@ -95,6 +96,7 @@ pub mod traits;
     }};
 }
 
+#[cfg(feature = "tokio")]
 /// Prints the given text to stdout, without appending a newline but making sure it's actually displayed
 #[macro_export] macro_rules! print_flush_async {
     ($($arg:tt)*) => {{
@@ -219,6 +221,7 @@ pub fn choose_sync<T>(prompt: &str, mut choices: HashMap<String, T>) -> io::Resu
     }
 }
 
+#[cfg(feature = "tokio")]
 /// Repeatedly prompts the user until they input a valid choice.
 pub async fn choose_async<T>(prompt: &str, mut choices: HashMap<String, T>) -> io::Result<T> {
     let mut label = input_async!("{prompt} [{}] ", choices.keys().join("/"))?;

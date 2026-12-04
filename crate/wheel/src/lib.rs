@@ -72,12 +72,12 @@ pub mod traits;
 /// Prints the given prompt to stdout, then reads and returns a line from stdin.
 #[macro_export] macro_rules! input_async {
     ($($arg:tt)*) => {{
-        let mut stdout = tokio::io::stdout();
+        let mut stdout = $crate::tokio::io::stdout();
         async {
-            $crate::io::Annotate::at_stdout(tokio::io::AsyncWriteExt::write_all(&mut stdout, format!($($arg)*).as_bytes()).await)?;
-            $crate::io::Annotate::at_stdout(tokio::io::AsyncWriteExt::flush(&mut stdout).await)?;
+            $crate::io::Annotate::at_stdout($crate::tokio::io::AsyncWriteExt::write_all(&mut stdout, format!($($arg)*).as_bytes()).await)?;
+            $crate::io::Annotate::at_stdout($crate::tokio::io::AsyncWriteExt::flush(&mut stdout).await)?;
             let mut buf = String::default();
-            $crate::io::Annotate::at_stdin(tokio::io::AsyncBufReadExt::read_line(&mut tokio::io::BufReader::new(tokio::io::stdin()), &mut buf).await)?;
+            $crate::io::Annotate::at_stdin($crate::tokio::io::AsyncBufReadExt::read_line(&mut $crate::tokio::io::BufReader::new($crate::tokio::io::stdin()), &mut buf).await)?;
             Ok::<_, $crate::io::Error>(buf)
         }.await
     }};
@@ -101,9 +101,9 @@ pub mod traits;
 #[macro_export] macro_rules! print_flush_async {
     ($($arg:tt)*) => {{
         async {
-            let mut stdout = tokio::io::stdout();
-            $crate::io::Annotate::at_stdout(tokio::io::AsyncWriteExt::write_all(&mut stdout, format!($($arg)*).as_bytes()).await)?;
-            $crate::io::Annotate::at_stdout(tokio::io::AsyncWriteExt::flush(&mut stdout).await)
+            let mut stdout = $crate::tokio::io::stdout();
+            $crate::io::Annotate::at_stdout($crate::tokio::io::AsyncWriteExt::write_all(&mut stdout, format!($($arg)*).as_bytes()).await)?;
+            $crate::io::Annotate::at_stdout($crate::tokio::io::AsyncWriteExt::flush(&mut stdout).await)
         }.await
     }};
 }

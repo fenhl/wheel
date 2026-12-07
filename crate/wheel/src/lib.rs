@@ -73,8 +73,9 @@ pub mod traits;
 #[macro_export] macro_rules! input_async {
     ($($arg:tt)*) => {{
         let mut stdout = $crate::tokio::io::stdout();
+        let buf = format!($($arg)*);
         async {
-            $crate::io::Annotate::at_stdout($crate::tokio::io::AsyncWriteExt::write_all(&mut stdout, format!($($arg)*).as_bytes()).await)?;
+            $crate::io::Annotate::at_stdout($crate::tokio::io::AsyncWriteExt::write_all(&mut stdout, buf.as_bytes()).await)?;
             $crate::io::Annotate::at_stdout($crate::tokio::io::AsyncWriteExt::flush(&mut stdout).await)?;
             let mut buf = String::default();
             $crate::io::Annotate::at_stdin($crate::tokio::io::AsyncBufReadExt::read_line(&mut $crate::tokio::io::BufReader::new($crate::tokio::io::stdin()), &mut buf).await)?;
@@ -100,9 +101,10 @@ pub mod traits;
 /// Prints the given text to stdout, without appending a newline but making sure it's actually displayed
 #[macro_export] macro_rules! print_flush_async {
     ($($arg:tt)*) => {{
+        let buf = format!($($arg)*);
         async {
             let mut stdout = $crate::tokio::io::stdout();
-            $crate::io::Annotate::at_stdout($crate::tokio::io::AsyncWriteExt::write_all(&mut stdout, format!($($arg)*).as_bytes()).await)?;
+            $crate::io::Annotate::at_stdout($crate::tokio::io::AsyncWriteExt::write_all(&mut stdout, buf.as_bytes()).await)?;
             $crate::io::Annotate::at_stdout($crate::tokio::io::AsyncWriteExt::flush(&mut stdout).await)
         }.await
     }};

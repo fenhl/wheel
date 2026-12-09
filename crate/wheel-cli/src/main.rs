@@ -63,14 +63,33 @@ async fn main(args: Args) -> Result<(), Error> {
                 CrateKind::Bin => include_str!("../assets/flake-bin.nix"),
                 CrateKind::Lib => include_str!("../assets/flake-lib.nix"),
             }).await?;
+            Command::new("git").arg("add").arg("--intent-to-add").arg("flake.nix").check("git add --intent-to-add flake.nix").await?; //TODO gix
             Command::new("direnv").arg("allow").current_dir(&path).check("direnv allow").await?;
-            fs::write(path.join("Cargo.toml"), &toml::to_string_pretty(&toml! {
-                [package]
-                name = name
-                version = "0.1.0"
-                edition = EDITION
-                //TODO rust-version
-            })?).await?;
+            fs::write(path.join("Cargo.toml"), &toml::to_string_pretty(&match kind {
+                CrateKind::Bin => toml! {
+                    [package]
+                    name = name
+                    version = "0.1.0"
+                    edition = EDITION
+                    //TODO rust-version
+
+                    [profile.release]
+                    codegen-units = 1
+                    lto = true
+                    strip = true
+
+                    [dependencies]
+                    mimalloc = "0.1" //TODO use latest version
+                    wheel = { git = "https://github.com/fenhl/wheel" }
+                },
+                CrateKind::Lib => toml! {
+                    [package]
+                    name = name
+                    version = "0.1.0"
+                    edition = EDITION
+                    //TODO rust-version
+                },
+            })?).await?; //TODO preserve formatting an sorting
             path.push("src");
             fs::create_dir(&path).await?;
             match kind {

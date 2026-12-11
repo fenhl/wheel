@@ -209,6 +209,7 @@ impl IsNetworkError for io::Error {
             | "failed to lookup address information: Temporary failure in name resolution"
             | "failed to lookup address information: No address associated with hostname"
             | "failed to lookup address information: nodename nor servname provided, or not known"
+            | "failed to lookup address information: Name or service not known"
         )
     }
 }

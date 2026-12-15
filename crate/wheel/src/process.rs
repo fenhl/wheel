@@ -218,7 +218,7 @@ impl<'a> AsyncCommandExt for &'a mut tokio::process::Command {
         #[cfg(not(unix))] {
             let name = name.into();
             match self.check(name.clone()).await {
-                Ok(output) => std::process::exit(output.status.code().ok_or(Error::CommandExit { name, output })?),
+                Ok(output) => std::process::exit(output.status.code().ok_or(Error::Exit { name, output })?),
                 Err(e) => Err(e),
             }
         }
@@ -245,7 +245,7 @@ impl<'a> SyncCommandExt for &'a mut std::process::Command {
         #[cfg(not(unix))] {
             let name = name.into();
             match self.check(name.clone()) {
-                Ok(output) => std::process::exit(output.status.code().ok_or(Error::CommandExit { name, output })?),
+                Ok(output) => std::process::exit(output.status.code().ok_or(Error::Exit { name, output })?),
                 Err(e) => Err(e),
             }
         }

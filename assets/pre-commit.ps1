@@ -1,35 +1,55 @@
 #!/usr/bin/env pwsh
 
-function ThrowOnNativeFailure {
-    if (-not $?)
-    {
-        throw 'Native Failure'
-    }
+cargo check
+if (-not $?)
+{
+    throw 'Native Failure'
 }
 
-cargo check
-ThrowOnNativeFailure
-
 cargo msrv --manifest-path=crate/wheel/Cargo.toml verify
-ThrowOnNativeFailure
+if (-not $?)
+{
+    throw 'Native Failure'
+}
 
 cargo check --manifest-path=crate/wheel/Cargo.toml --no-default-features
-ThrowOnNativeFailure
+if (-not $?)
+{
+    throw 'Native Failure'
+}
 
 cargo check --manifest-path=crate/wheel/Cargo.toml --no-default-features --features=github
-ThrowOnNativeFailure
+if (-not $?)
+{
+    throw 'Native Failure'
+}
 
 cargo check --manifest-path=crate/wheel/Cargo.toml --no-default-features --features=racetime
-ThrowOnNativeFailure
+if (-not $?)
+{
+    throw 'Native Failure'
+}
 
 cargo check --manifest-path=crate/wheel/Cargo.toml --all-features
-ThrowOnNativeFailure
+if (-not $?)
+{
+    throw 'Native Failure'
+}
 
 cargo doc
-ThrowOnNativeFailure
+if (-not $?)
+{
+    throw 'Native Failure'
+}
 
 cargo doc --all-features
-ThrowOnNativeFailure
+if (-not $?)
+{
+    throw 'Native Failure'
+}
 
 wsl nix build --no-link
-ThrowOnNativeFailure
+if (-not $?)
+{
+    throw 'Native Failure'
+}

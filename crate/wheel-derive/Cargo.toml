@@ -13,7 +13,7 @@ workspace = true
 proc-macro = true
 
 [dependencies]
-itertools = "0.15"
+itertools = "0.16"
 proc-macro2 = "1"
 quote = "1"
 syn = { version = "3", features = ["full"] }

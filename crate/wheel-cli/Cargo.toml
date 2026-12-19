@@ -19,6 +19,7 @@ thiserror = "2"
 [dependencies]
 clap = { version = "4", features = ["derive"] }
 gix = "0.91"
+itertools = "0.16"
 mimalloc = "0.1"
 thiserror = "2"
 tokio = { version = "1", features = ["process"] }
